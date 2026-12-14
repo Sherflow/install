@@ -1,0 +1,15 @@
+name: Router or firewall setup
+description: Ask for instructions for a vendor, or share ones that worked
+labels: [docs]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Vendor and model, and firmware version
+    validations: {required: true}
+  - type: textarea
+    id: config
+    attributes:
+      label: The settings that worked (or what you tried)
+      description: Remove passwords, keys and public addresses first.
+      render: text
