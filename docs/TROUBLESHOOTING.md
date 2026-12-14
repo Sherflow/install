@@ -20,6 +20,10 @@ docker compose logs -f sherflow
 Sherflow counts an address as a device only if it is inside the **internal ranges**. A notice on the Setup screen says so when most flows match none.
 Export from the LAN-facing interface (before NAT), or set `DW_INTERNAL` in `.env`, then run `docker compose up -d`.
 
+## The web page does not open from another computer
+
+On purpose: it is bound to the machine itself so nobody can claim the first-run password page. See *Opening the web page to your network* in the README.
+
 ## Strange addresses show up as devices
 
 By default every private range counts as internal, including `10.0.0.0/8`. If your network is only `192.168.x.x`, set `DW_INTERNAL=192.168.0.0/16` in `.env` and restart.

@@ -13,7 +13,7 @@ services:
     image: ghcr.io/sherflow/sherflow:latest
     restart: unless-stopped
     ports:
-      - "8840:8840"
+      - "127.0.0.1:8840:8840"
       - "2055:2055/udp"
       - "4739:4739/udp"
       - "6343:6343/udp"

@@ -86,6 +86,10 @@ DW_HUB_KEY=...your key, shown once...
 
 The hub receives summaries only: device names and addresses, traffic totals and alerts with their evidence. Raw flow records, settings and secrets never leave your site. See the [FAQ](docs/FAQ.md).
 
+### Opening the web page to your network
+
+By default the page answers only on the machine itself. To reach it from another computer, **choose your password first**, then change the line `127.0.0.1:8840:8840` in `docker-compose.yml` to `8840:8840` and run `docker compose up -d`. Put it behind HTTPS if it leaves a trusted network.
+
 ## Update, stop, remove
 
 ```sh
@@ -99,7 +103,7 @@ docker compose down -v                          # stop and delete the collected 
 
 | Port | Use |
 |---|---|
-| `8840/tcp` | Web page. Keep it on your own network, or put it behind HTTPS. |
+| `8840/tcp` | Web page. Bound to **this machine only** (`127.0.0.1`), so nobody else on your network can reach the first-run password page before you do. |
 | `2055/udp` | NetFlow v5/v9 and IPFIX from your router |
 | `4739/udp` | IPFIX |
 | `6343/udp` | sFlow |

@@ -11,6 +11,6 @@ The Sherflow container image, its installers, and the hosted portal. Please do n
 
 ## Good practice for your own install
 
-- Keep the web page (`8840`) on your own network, or behind HTTPS.
+- The web page (`8840`) is bound to the machine itself by default. If you open it to your network, choose the password first and consider HTTPS.
 - Choose a strong password when asked, and keep your `.env` private. It holds your site key.
 - Update regularly: `docker compose pull && docker compose up -d`.
