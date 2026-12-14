@@ -54,6 +54,8 @@ irm https://raw.githubusercontent.com/Sherflow/install/main/install.ps1 | iex
 ```sh
 git clone https://github.com/Sherflow/install.git sherflow && cd sherflow
 cp .env.example .env
+chmod 600 .env
+# Set SHERFLOW_PASSWORD in .env before starting.
 docker compose up -d
 ```
 
@@ -65,7 +67,7 @@ docker compose up -d
 
 ## After it starts
 
-1. **Open** `http://localhost:8840` and choose a password.
+1. **Open** `http://localhost:8840` and sign in as **admin** with `SHERFLOW_PASSWORD` from `.env`. The installers generate this password on first install; for manual Compose installs, set it in `.env` before starting.
 2. **Point your router** at this machine on **UDP 2055**. Step-by-step settings for [UniFi, Juniper and Cisco](docs/ROUTERS.md).
 3. **Wait a minute.** Devices appear, and each learns its own normal over about a week before behaviour alerts begin. Threat-feed checks run from the first flow.
 
@@ -77,18 +79,17 @@ docker compose up -d
 
 ## See it from anywhere
 
-Approved beta testers can sign in at **[sherflow.netoptimise.co.uk/hub](https://sherflow.netoptimise.co.uk/hub)**, add a site, and get two lines for the `.env` file:
+Approved beta testers can sign in at **[sherflow.netoptimise.co.uk/hub](https://sherflow.netoptimise.co.uk/hub)**, add a site, and get a key for the `.env` file (the hub address is built in):
 
 ```
-DW_HUB_URL=https://sherflow-cloud.netoptimise.co.uk
-DW_HUB_KEY=...your key, shown once...
+SHERFLOW_HUB_KEY=...your key, shown once...
 ```
 
 The hub receives summaries only: device names and addresses, traffic totals and alerts with their evidence. Raw flow records, settings and secrets never leave your site. See the [FAQ](docs/FAQ.md).
 
 ### Opening the web page to your network
 
-By default the page answers only on the machine itself. To reach it from another computer, **choose your password first**, then change the line `127.0.0.1:8840:8840` in `docker-compose.yml` to `8840:8840` and run `docker compose up -d`. Put it behind HTTPS if it leaves a trusted network.
+By default the page answers only on the machine itself. To reach it from another computer, **sign in as admin with the password in `.env` first**, then change the line `127.0.0.1:8840:8840` in `docker-compose.yml` to `8840:8840` and run `docker compose up -d`. Put it behind HTTPS if it leaves a trusted network.
 
 ## Update, stop, remove
 
@@ -103,7 +104,7 @@ docker compose down -v                          # stop and delete the collected 
 
 | Port | Use |
 |---|---|
-| `8840/tcp` | Web page. Bound to **this machine only** (`127.0.0.1`), so nobody else on your network can reach the first-run password page before you do. |
+| `8840/tcp` | Web page. Bound to **this machine only** (`127.0.0.1`), so nobody else on your network can reach the sign-in page. |
 | `2055/udp` | NetFlow v5/v9 and IPFIX from your router |
 | `4739/udp` | IPFIX |
 | `6343/udp` | sFlow |

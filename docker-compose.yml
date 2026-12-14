@@ -2,6 +2,7 @@
 services:
   sherflow:
     image: ghcr.io/sherflow/sherflow:latest
+    container_name: sherflow-collector
     restart: unless-stopped
     ports:
       - "127.0.0.1:8840:8840"   # web page, this machine only (see README to open it to your network)

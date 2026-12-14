@@ -11,6 +11,6 @@ The Sherflow container image, its installers, and the hosted portal. Please do n
 
 ## Good practice for your own install
 
-- The web page (`8840`) is bound to the machine itself by default. If you open it to your network, choose the password first and consider HTTPS.
-- Choose a strong password when asked, and keep your `.env` private. It holds your site key.
+- The web page (`8840`) is bound to `127.0.0.1` by default. If you open it to your network, sign in as admin with the password in `.env` first and consider HTTPS.
+- The installers generate `SHERFLOW_PASSWORD` on first install and restrict `.env` to its owner. For manual Compose installs, set a strong password in `.env` and restrict access to that file. Keep it private: it holds your login password and site key.
 - Update regularly: `docker compose pull && docker compose up -d`.

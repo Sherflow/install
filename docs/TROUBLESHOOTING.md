@@ -18,15 +18,15 @@ docker compose logs -f sherflow
 ## Flows arrive but there are no devices
 
 Sherflow counts an address as a device only if it is inside the **internal ranges**. A notice on the Setup screen says so when most flows match none.
-Export from the LAN-facing interface (before NAT), or set `DW_INTERNAL` in `.env`, then run `docker compose up -d`.
+Export from the LAN-facing interface (before NAT), or set `SHERFLOW_INTERNAL` in `.env`, then run `docker compose up -d`.
 
 ## The web page does not open from another computer
 
-On purpose: it is bound to the machine itself so nobody can claim the first-run password page. See *Opening the web page to your network* in the README.
+On purpose: it is bound to `127.0.0.1` by default so only this machine can reach the sign-in page. See *Opening the web page to your network* in the README.
 
 ## Strange addresses show up as devices
 
-By default every private range counts as internal, including `10.0.0.0/8`. If your network is only `192.168.x.x`, set `DW_INTERNAL=192.168.0.0/16` in `.env` and restart.
+By default every private range counts as internal, including `10.0.0.0/8`. If your network is only `192.168.x.x`, set `SHERFLOW_INTERNAL=192.168.0.0/16` in `.env` and restart.
 
 ## Numbers look doubled
 
@@ -34,13 +34,13 @@ Two exporters are seeing the same traffic, for example a core switch and the fir
 
 ## The site does not appear in the portal
 
-- Check `DW_HUB_URL` and `DW_HUB_KEY` in `.env`, and run `docker compose up -d` after changing them.
+- Check `SHERFLOW_HUB_KEY` in `.env`, and run `docker compose up -d` after changing it.
 - A site uploads every five minutes, so allow a little time. Open `docker compose logs sherflow` to see upload errors.
 - A **401** means the key is wrong, or the site was deleted in the portal. Add the site again and use the new key.
 
 ## Forgot the password
 
-Add `DW_PASSWORD=` with a new value to `.env`, then run `docker compose up -d`. It takes priority over the password you chose in the page.
+Find `SHERFLOW_PASSWORD` in `.env` and sign in as **admin**. The installers generate it on first install. To reset it, set `SHERFLOW_PASSWORD` to a new strong value in `.env`, then run `docker compose up -d`.
 
 ## Still stuck
 
