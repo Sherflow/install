@@ -2,6 +2,15 @@
 
 All notable changes to the installers, Compose file and image are listed here, newest first.
 
+## 2026-12-17 (0.0.5)
+**Read before updating: this version scans your network by default.** After the update, Sherflow runs nmap against every internal device seen in the last 24 hours, one at a time, then weekly, and sends the software names and versions it finds to vulners.com. Only scan networks you have permission to scan; some printers, IoT and industrial devices react badly. To keep scans manual, add `SHERFLOW_SCAN_AUTO=off` to `.env` before updating (`SHERFLOW_SCAN=off` turns scanning off completely).
+
+- Device page: CVEs that possibly affect a device, matched by version number only. A match may already be patched, and no match does not mean safe.
+- Overview: actively exploited CVEs from CISA for Juniper, Cisco and Ubiquiti (`SHERFLOW_CVE_VENDORS`).
+- Optional link to your own self-hosted Web Check for remote hosts (`SHERFLOW_WEBCHECK_URL`).
+- Setup: a panel showing what leaves your network.
+- Update with `docker compose pull && docker compose up -d`.
+
 ## 2026-12-17 (0.0.4)
 - The collector logs the local page and portal addresses when it starts (see `docker compose logs`).
 - Update with `docker compose pull && docker compose up -d`.
