@@ -2,6 +2,10 @@
 
 All notable changes to the installers, Compose file and image are listed here, newest first.
 
+## 2026-12-17 (0.0.4)
+- The collector logs the local page and portal addresses when it starts (see `docker compose logs`).
+- Update with `docker compose pull && docker compose up -d`.
+
 ## 2026-12-17 (0.0.3)
 Security fixes for sign-in, upgrade from 0.0.2:
 - The guess limit now also covers Basic authentication, cannot be passed by sending guesses in parallel, and is no longer reset by signing in to another account.
