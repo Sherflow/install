@@ -2,6 +2,11 @@
 
 All notable changes to the installers, Compose file and image are listed here, newest first.
 
+## 2026-12-17 (0.0.2)
+- Local accounts: add users with the admin, operator or viewer role, and change your own password on the Account screen.
+- On upgrade, your current admin password becomes the `admin` account's password. After that, editing `SHERFLOW_PASSWORD` in `.env` no longer changes it: use the Account screen. To recover a lost password, stop the collector and run `docker compose run --rm sherflow --reset-admin-password`.
+- Network map: who talks to whom, with alerts on each device. It appears in the portal once a site runs this version.
+
 ## 2026-12-14 (collector update)
 - `SHERFLOW_` replaces the `DW_` environment variable prefix. Existing installs must rename these variables in `.env`; otherwise the collector refuses to start and names the old variables.
 - The container is now named `sherflow-collector` and uses `ghcr.io/sherflow/sherflow:latest`.
