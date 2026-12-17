@@ -2,6 +2,13 @@
 
 All notable changes to the installers, Compose file and image are listed here, newest first.
 
+## 2026-12-17 (0.0.3)
+Security fixes for sign-in, upgrade from 0.0.2:
+- The guess limit now also covers Basic authentication, cannot be passed by sending guesses in parallel, and is no longer reset by signing in to another account.
+- Password checks no longer stall the rest of the app.
+- A session started while a password or role was changing now ends with that change.
+- Update with `docker compose pull && docker compose up -d`.
+
 ## 2026-12-17 (0.0.2)
 - Local accounts: add users with the admin, operator or viewer role, and change your own password on the Account screen.
 - On upgrade, your current admin password becomes the `admin` account's password. After that, editing `SHERFLOW_PASSWORD` in `.env` no longer changes it: use the Account screen. To recover a lost password, stop the collector and run `docker compose run --rm sherflow --reset-admin-password`.
