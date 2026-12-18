@@ -2,6 +2,11 @@
 
 All notable changes to the installers, Compose file and image are listed here, newest first.
 
+## 2026-12-18 (0.0.9)
+- Overview: "Connection checks" and "Worth a look" now sit directly under the key figures. Each check shows Up or Down, a small latency line and the average and loss; each finding has a tag for its kind. Same layout in the cloud portal.
+- Radar categories and ratings store only a sanitised category, never the free-text network name.
+- Update with `docker compose pull && docker compose up -d`.
+
 ## 2026-12-18 (0.0.8)
 - Cloudflare Radar (uses `CF_API_TOKEN`, the same one as Workers AI; nothing changes without it): prefixes hijacked on the internet in the last week become a threat feed, and each network gets its Radar name and category (for example hosting or ISP) on address lines.
 - IP rating: every address that matches a threat feed gets a 0 to 100 rating (the worst feed, plus 5 for each extra one). Shown on the address page and in Flows.
