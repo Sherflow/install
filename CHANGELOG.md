@@ -2,6 +2,11 @@
 
 All notable changes to the installers, Compose file and image are listed here, newest first.
 
+## 2026-12-18 (0.0.11)
+- Load the saved network table before serving, so the Network column is filled from the first request after a restart.
+- Run Radar lookups after the network table loads and check the busiest networks first, so categories appear sooner.
+- Update with `docker compose pull && docker compose up -d`.
+
 ## 2026-12-18 (0.0.10)
 - Reverse DNS for the hosts your devices talk to, with Cloudflare Radar's popularity rank and category for each hostname's domain (rank needs `CF_API_TOKEN`). A name is shown only if it resolves back to the same address, so a host cannot claim to be a big site. Names are re-checked daily, ranks weekly, and hostnames are never sent to the AI.
 - Update with `docker compose pull && docker compose up -d`.
