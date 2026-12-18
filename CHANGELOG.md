@@ -2,6 +2,10 @@
 
 All notable changes to the installers, Compose file and image are listed here, newest first.
 
+## 2026-12-18 (0.0.10)
+- Reverse DNS for the hosts your devices talk to, with Cloudflare Radar's popularity rank and category for each hostname's domain (rank needs `CF_API_TOKEN`). A name is shown only if it resolves back to the same address, so a host cannot claim to be a big site. Names are re-checked daily, ranks weekly, and hostnames are never sent to the AI.
+- Update with `docker compose pull && docker compose up -d`.
+
 ## 2026-12-18 (0.0.9)
 - Overview: "Connection checks" and "Worth a look" now sit directly under the key figures. Each check shows Up or Down, a small latency line and the average and loss; each finding has a tag for its kind. Same layout in the cloud portal.
 - Radar categories and ratings store only a sanitised category, never the free-text network name.
