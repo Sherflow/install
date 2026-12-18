@@ -2,6 +2,13 @@
 
 All notable changes to the installers, Compose file and image are listed here, newest first.
 
+## 2026-12-18 (0.0.7)
+- Connection checks: set `SHERFLOW_PROBES` (for example `gw=tcp:192.168.1.1:53,web=http:https://example.com`) and the collector times each target once a minute. Overview shows the latest time, average and loss. In the cloud portal only the target's name goes up, not its address.
+- "Worth a look" on Overview: devices that moved three times their usual day, contacted many new hosts, or appeared for the first time, compared with their own week. Also shown in the cloud portal.
+- Flows: save a set of filters as a named view. On the cloud portal views are kept in your browser only.
+- Emailed report: set `SHERFLOW_REPORT=daily` or `weekly` (needs the SMTP settings). It is sent from the collector, at 07:00 UTC unless `SHERFLOW_REPORT_HOUR` says otherwise. Nothing changes unless you set these.
+- Update with `docker compose pull && docker compose up -d`.
+
 ## 2026-12-18 (0.0.6)
 - The retired SSLBL feed is removed: 10 free threat lists remain.
 - Suggested rules: Sherflow proposes rules per device from its learned behaviour; you accept each one yourself.
