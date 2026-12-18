@@ -2,6 +2,11 @@
 
 All notable changes to the installers, Compose file and image are listed here, newest first.
 
+## 2026-12-18 (0.0.12)
+- Domain popularity is labelled plainly, and Flows can show only traffic to domains in Cloudflare's global top 10 or top 100. A smaller number means more popular, not more dangerous.
+- Scanned CVEs can show a short Zero Wire description, CISA known-exploited status and fix availability when opened (needs `CF_API_TOKEN`). This does not change scan matches or alerts.
+- Update with `docker compose pull && docker compose up -d`.
+
 ## 2026-12-18 (0.0.11)
 - Load the saved network table before serving, so the Network column is filled from the first request after a restart.
 - Run Radar lookups after the network table loads and check the busiest networks first, so categories appear sooner.
