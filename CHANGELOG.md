@@ -2,6 +2,16 @@
 
 All notable changes to the installers, Compose file and image are listed here, newest first.
 
+## 2026-12-18 (0.0.6)
+- The retired SSLBL feed is removed: 10 free threat lists remain.
+- Suggested rules: Sherflow proposes rules per device from its learned behaviour; you accept each one yourself.
+- Analyze: ask a question and get an answer from three fixed read-only queries.
+- Light mode, with a toggle that is remembered.
+- Cloud portal: flow search works, address pages and collector stats are shown, and one site can have several collectors, shown as one merged view.
+- Main page text now says what Sherflow does.
+- Optional CVE confirmation scanner (off by default, `docker-compose.scanner.yml` in the Sherflow source). The scanner image is not published and has not been tested in Docker, so do not rely on it yet.
+- Update with `docker compose pull && docker compose up -d`.
+
 ## 2026-12-17 (0.0.5)
 **Read before updating: this version scans your network by default.** After the update, Sherflow runs nmap against every internal device seen in the last 24 hours, one at a time, then weekly, and sends the software names and versions it finds to vulners.com. Only scan networks you have permission to scan; some printers, IoT and industrial devices react badly. To keep scans manual, add `SHERFLOW_SCAN_AUTO=off` to `.env` before updating (`SHERFLOW_SCAN=off` turns scanning off completely).
 
